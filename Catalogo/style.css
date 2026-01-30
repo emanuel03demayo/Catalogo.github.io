@@ -1,0 +1,218 @@
+:root {
+    --primary-color: #2d3436;
+    --accent-color: #c655d4;
+    --bg-color: #f5f6fa;
+    --white: #ffffff;
+}
+#music-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+}
+
+#music-btn {
+    background-color: var(--accent-color); /* Tu color púrpura #c655d4 */
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(198, 85, 212, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+#music-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Animación de pulso cuando la música suena */
+.playing {
+    animation: pulse-amor 2s infinite;
+}
+
+@keyframes pulse-amor {
+    0% { box-shadow: 0 0 0 0 rgba(198, 85, 212, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(198, 85, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(198, 85, 212, 0); }
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-image: url(./img/d3b77de8-a273-4877-addd-5163285a54a9.jfif);
+    background-attachment: fixed;
+
+    /* Centra la imagen siempre */
+    background-position: center;
+
+    /* No permite que la imagen se repita como mosaico */
+    background-repeat: no-repeat;
+
+    /* Ajusta la imagen para que cubra todo el ancho y alto del dispositivo */
+    background-size: cover;
+    color: var(--primary-color);
+}
+
+header {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    background: var(--white);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1 span { color: var(--accent-color); }
+
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: var(--primary-color); font-weight: bold; }
+
+.hero {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem; /* Tamaño grande para que se aprecie el trazo */
+    color: var(--accent-color); /* Tu color #c655d4 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: normal; 
+    font-size: 2rem; /* Tamaño grande y llamativo */
+    text-align: center; padding: 30px 20px; }
+
+/* Grid de Productos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 20px 5%;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.btn-buy {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-buy:hover {
+    background: var(--accent-color);
+}
+/* Corazones cayendo */
+.corazon-flotante {
+    position: fixed;
+    top: -10%;
+    z-index: 9999;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Efecto al hacer click */
+@keyframes flyUp {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(2); }
+}
+
+/* Toque especial para las tarjetas del catálogo */
+.product-card:hover {
+    border: 2px solid rgb(198, 85, 212);
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+}
+
+/* Cambiar el color principal a tonos románticos */
+:root {
+    --accent-color: rgb(198, 85, 212); /* Rosa San Valentín */
+    --primary-color: #590d22; /* Vino profundo */
+}
+/* Ajustes para Tablets y Teléfonos */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Apila el logo y el menú verticalmente */
+        padding: 1.5rem 1rem;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 10px;
+        padding: 0;
+    }
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem; /* Título un poco más pequeño para que no se corte */
+    }
+
+    .product-grid {
+        /* Bajamos el minmax a 140px para permitir 2 columnas en pantallas pequeñas si lo prefieres */
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-card h3 {
+        font-size: 1rem;
+    }
+
+    .price {
+        font-size: 1.1rem;
+    }
+
+    .btn-buy {
+        width: 100%; /* El botón ocupa todo el ancho para facilitar el clic con el pulgar */
+        padding: 12px 5px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Ajustes para teléfonos muy pequeños (ej. iPhone SE) */
+@media (max-width: 380px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* Una sola columna para evitar que todo se vea apretado */
+    }
+}
